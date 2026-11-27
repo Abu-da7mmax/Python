@@ -1,4 +1,6 @@
 def calculate_period(frequency):
+    if frequency <= 0:
+        raise ValueError("Frequency must be positive.")
     period = 1 / frequency
     return period
 

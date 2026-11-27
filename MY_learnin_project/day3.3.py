@@ -4,5 +4,7 @@ while True:
         print(f"Frequency = {frequency} Hz")
         break
 
-    except:
+    except ValueError:
         print("Invalid input, try again")
+    except EOFError:
+        break

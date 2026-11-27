@@ -13,7 +13,7 @@ def check_amplitude(amplitude):
         return "low"
 
 result = check_amplitude(signal["amplitude"])  
-print(f"amp is {signal["amplitude"]}")
+print(f"amp is {signal['amplitude']}")
       
 print(result)
 

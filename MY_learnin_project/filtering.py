@@ -2,8 +2,8 @@ import numpy as np
 
 ages = np.array([[17,12,33,44,19,29,11], 
                  [13,22,24,35,75,27,23]])
-teenagers = ages[ages < 24]
-adults = ages[ (ages >= 18) & (ages < 50)]
+teenagers = ages[(ages >= 13) & (ages < 20)]
+adults = ages[ages >= 18]
 even_ages = ages[ages % 2 == 0]
 odd_ages = ages[ages % 2 != 0]
 preserving_the_shape = np.where(ages >= 18, ages, 0)
