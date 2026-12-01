@@ -1,0 +1,25 @@
+name: Python syntax
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compile all exercise scripts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import py_compile
+          scripts = sorted(Path("MY_learnin_project").glob("*.py"))
+          assert scripts, "No Python exercises found"
+          for script in scripts:
+              py_compile.compile(str(script), doraise=True)
+          print(f"Checked {len(scripts)} scripts")
+          PY
